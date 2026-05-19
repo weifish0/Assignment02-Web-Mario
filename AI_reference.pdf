@@ -1,0 +1,116 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Length 1738 >>
+stream
+BT
+/F1 11 Tf
+72 760 Td
+14 TL
+(AI REFERENCE) Tj
+T* () Tj
+T* (AI TOOL\(S\) USED) Tj
+T* () Tj
+T* (- OpenAI Codex / GPT-5 inside the Codex desktop app.) Tj
+T* () Tj
+T* (SCOPE OF USAGE) Tj
+T* () Tj
+T* (LOCATION) Tj
+T* () Tj
+T* (- `assets/Scripts/GameMgr.ts`, lines 1-668) Tj
+T* (- `assets/Scenes/main.fire`, lines 1-317) Tj
+T* (- `project.json`, `settings/project.json`, and Cocos metadata files) Tj
+T* (- `README.md`) Tj
+T* () Tj
+T* (PROMPT) Tj
+T* () Tj
+T* (User prompt:) Tj
+T* () Tj
+T* (> ?????????) Tj
+T* () Tj
+T* (After the first implementation direction was corrected:) Tj
+T* () Tj
+T* (> ????cocos creator?) Tj
+T* () Tj
+T* (The assignment slides required a Cocos Creator Mario-style game with game process, basic) Tj
+T* (  rules, animations, sound effects, UI, appearance, README, deployment-ready source files, and) Tj
+T* (  AI usage documentation.) Tj
+T* () Tj
+T* (AI OUTPUT SUMMARY) Tj
+T* () Tj
+T* (The AI created a Cocos Creator 2.4.8 project structure, moved provided assets into) Tj
+T* (  `assets/resources`, and implemented the main gameplay logic in `assets/Scripts/GameMgr.ts`.) Tj
+T* () Tj
+T* (Implemented features include:) Tj
+T* () Tj
+T* (- Start menu and level select.) Tj
+T* (- Runtime level construction.) Tj
+T* (- Player movement and jump control.) Tj
+T* (- Gravity, velocity, collision, platforms, gaps, and camera follow.) Tj
+T* (- Life, score, timer, pause, game over, and level clear UI.) Tj
+T* (- Goomba enemy patrol and stomp-only defeat logic.) Tj
+T* (- Question block interaction and mushroom power-up.) Tj
+T* (- Mario and Goomba sprite-frame animation.) Tj
+T* (- BGM and multiple sound effects through Cocos audio APIs.) Tj
+T* (- README and AI usage documentation.) Tj
+T* () Tj
+T* (REFINEMENT & EXPLANATION) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 1017 >>
+stream
+BT
+/F1 11 Tf
+72 760 Td
+14 TL
+() Tj
+T* (The implementation was adjusted after the user clarified that the assignment must use Cocos) Tj
+T* (  Creator. The initial direct-web Canvas files were removed, and the project was rebuilt as a) Tj
+T* (  Cocos Creator project using:) Tj
+T* () Tj
+T* (- `project.json` and `settings/project.json` for Cocos Creator 2.4.8 project configuration.) Tj
+T* (- `assets/Scenes/main.fire` as the Cocos scene entry.) Tj
+T* (- `assets/Scripts/GameMgr.ts` as a Cocos TypeScript component attached to the scene.) Tj
+T* (- `assets/resources` so sprites and audio can be loaded with `cc.loader.loadRes`.) Tj
+T* () Tj
+T* (The game logic uses custom Cocos nodes and collision rectangles so the level can be) Tj
+T* (  generated programmatically. BGM uses `cc.audioEngine.playMusic`, while effects use) Tj
+T* (  `cc.audioEngine.playEffect`, preventing effects from stopping the music.) Tj
+T* () Tj
+T* (STATEMENT) Tj
+T* () Tj
+T* (AI tools were used in this assignment and are documented above.) Tj
+ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000001981 00000 n 
+0000002107 00000 n 
+0000003176 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+3302
+%%EOF

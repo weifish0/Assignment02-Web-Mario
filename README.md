@@ -1,73 +1,79 @@
 # Assignment 02 - Web Mario
 
-Student project for CS2410 Software Studio Assignment 02. This is a Cocos Creator 2.4.8 project using the TA-provided Mario-style assets.
+這是 CS2410 Software Studio Assignment 02 的 Cocos Creator Mario style game。專案使用 Cocos Creator 2.4.8 製作，並使用 TA 提供的 Mario 風格素材、音效與 UI 圖檔。
 
-## How to Run
+## 執行方式
 
-1. Open this folder with Cocos Creator 2.4.8.
-2. Open `assets/Scenes/main.fire`.
-3. Press Preview to test the game.
-4. To deploy, use Cocos Creator `Project > Build`, choose a Web target, then deploy the generated build folder to Firebase Hosting.
+1. 使用 Cocos Creator 2.4.8 開啟此專案資料夾。
+2. 打開 `assets/Scenes/main.fire`。
+3. 點擊 Cocos Creator 上方的 Preview 測試遊戲。
+4. 若要部署到 Firebase Hosting，請使用 Cocos Creator 的 `Project > Build`，選擇 Web 平台後，將產生的 build 資料夾部署到 Firebase Hosting。
 
-Controls:
+## 操作方式
 
-- `A / D` or `Left / Right`: move
-- `W`, `Up`, or `Space`: jump
-- `P`: pause / resume
+- `A / D` 或 `Left / Right`：左右移動。
+- `W`、`Up` 或 `Space`：跳躍。
+- `P`：暫停 / 繼續。
 
-## Completed Scoring Items
+## 已完成評分項目
 
 ### Complete Game Process
 
-- Start menu is implemented.
-- Level select is implemented with World 1-1 and World 1-2.
-- Game view supports playing, pause, level clear, game over, and restart flow.
-- Game state changes according to player life, timer, falling out of bounds, and reaching the flag.
+- 已實作 Start menu。
+- 已實作 Level select，包含 World 1-1 與 World 1-2。
+- 已實作 Game view，支援遊玩、暫停、過關、Game over 與重新開始流程。
+- 遊戲流程會依照玩家生命、剩餘時間、掉出地圖與抵達旗杆等狀態切換。
 
 ### Basic Rules
 
-- World map uses gravity, velocity, collision detection, solid blocks, gaps, platforms, and scrolling camera.
-- Background and world camera movement follow the player.
-- The scene includes static ground, brick platforms, and question blocks.
-- Player has gravity, horizontal movement, jumping, rebirth, life loss, and invulnerability after damage.
-- Falling out of bounds costs one life and respawns the player.
-- At least one enemy type is implemented: Goomba.
-- Goombas patrol, fall with gravity, collide with blocks, and can only be defeated by stomping from above.
-- Question blocks can be hit from below. They spawn a mushroom power-up.
-- Mushroom power-up makes Mario bigger. When big Mario is hit, he shrinks before losing a life.
+- World map 具有重力、速度、碰撞偵測、實體地板、缺口、平台與捲動畫面。
+- 背景與世界畫面會依照玩家位置移動。
+- 場景包含 static ground、brick platforms 與 question blocks。
+- 玩家具有重力、水平移動、跳躍、重生、扣血與受傷後短暫無敵機制。
+- 玩家掉出地圖邊界時會扣 1 命並回到初始位置重生。
+- 至少實作一種敵人：Goomba。
+- Goomba 會巡邏、受重力影響、與方塊碰撞，且只有玩家從上方踩到時才能擊殺。
+- 問號磚可以被玩家從下方頂開，並產生 mushroom power-up。
+- Mushroom power-up 會讓 Mario 變大；大 Mario 被敵人攻擊時會先變小，再次受傷才扣生命。
 
 ### Animations
 
-- Mario switches between idle, walk, and jump sprite frames.
-- Goomba alternates walking sprite frames.
-- Damage invulnerability uses blinking opacity.
-- Question blocks bump upward when hit.
-- Stomp / power-up effects spawn small particles.
+- Mario 會依照狀態切換 idle、walk 與 jump sprite frames。
+- Goomba 具有走路動畫。
+- 玩家受傷後的無敵時間會有閃爍效果。
+- 問號磚被頂到時會有向上彈起的動畫。
+- 踩敵人與吃 power-up 時會產生簡單粒子效果。
 
 ### Sound Effects
 
-- BGM loops during gameplay.
-- Jump, stomp, coin, power-up, hurt, death, and level-clear sound effects are implemented with `cc.audioEngine.playEffect`, so they do not stop the BGM.
+- 遊戲中 BGM 會循環播放。
+- 已實作 jump、stomp、coin、power-up、hurt、death 與 level-clear 音效。
+- 音效使用 `cc.audioEngine.playEffect` 播放，因此不會中斷 BGM。
 
 ### UI
 
-- Life counter
-- Score counter
-- Timer
-- Pause message
-- Menu and level selection buttons
+- 玩家生命數顯示。
+- 玩家分數顯示。
+- 倒數計時器顯示。
+- 暫停訊息顯示。
+- 主選單與關卡選擇按鈕。
 
 ### Appearance
 
-- Uses provided Mario, Goomba, audio, and UI assets.
-- Uses custom Cocos nodes for sky, hills, blocks, flag, menu panel, and effects.
+- 使用 Mario、Goomba、音效與 UI 圖片素材美化遊戲外觀。
+- 使用 Cocos nodes 建立天空、山丘、雲、磚塊、問號磚、旗杆、選單面板與效果。
+- World 1-1 使用白天背景，World 1-2 使用夜晚背景，包含深色天空、月亮、星星與暗色山丘。
 
-## Source Structure
+## 專案結構
 
-- `assets/Scenes/main.fire`: Cocos scene entry point.
-- `assets/Scripts/GameMgr.ts`: main game manager, level builder, physics/collision, UI flow, enemy logic, power-up logic, and audio logic.
-- `assets/resources/`: TA-provided sprites, sprite atlases, fonts, pictures, and audio loaded through Cocos resources.
+- `assets/Scenes/main.fire`：Cocos Creator 場景入口。
+- `assets/Scripts/GameMgr.ts`：主要遊戲管理程式，包含關卡建立、物理與碰撞、UI 流程、敵人邏輯、power-up 邏輯與音效播放。
+- `assets/resources/`：遊戲使用的 sprites、sprite atlases、fonts、pictures 與 audio resources。
+- `AI_reference.pdf`：AI 使用說明文件。
+- `COCOS_TESTING_GUIDE.md`：Cocos Creator 測試與交付檢查指南。
 
-## Notes
+## 補充說明
 
-This project intentionally builds the level and UI from `GameMgr.ts` at runtime. The Cocos scene stays small, which makes the assignment easier to inspect and keeps the gameplay logic in one readable file.
+本專案的地圖與 UI 主要由 `GameMgr.ts` 在遊戲執行時動態產生。`main.fire` 場景本身保持簡潔，主要放置 `Canvas`、`Main Camera` 與掛載 `GameMgr.ts` 的節點。按下 Preview 後，程式會自動建立背景、地圖、玩家、敵人、問號磚、UI 與選單。
+
+這樣做可以讓遊戲流程與規則集中在同一個 TypeScript 檔案中，方便檢查與維護。

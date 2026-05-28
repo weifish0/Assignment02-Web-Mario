@@ -47,6 +47,7 @@ export default class GameMgr extends cc.Component {
     private lifeLabel: cc.Label = null;
     private scoreLabel: cc.Label = null;
     private timeLabel: cc.Label = null;
+    private worldLabel: cc.Label = null;
     private messageLabel: cc.Label = null;
 
     private smallAtlas: cc.SpriteAtlas = null;
@@ -73,6 +74,7 @@ export default class GameMgr extends cc.Component {
     private playerBig: boolean = false;
     private direction: number = 1;
     private invulnerable: number = 0;
+    private respawnInputLock: number = 0;
 
     private level: number = 1;
     private lives: number = 3;
@@ -138,7 +140,7 @@ export default class GameMgr extends cc.Component {
         this.uiRoot = this.makeNode("UI", this.canvas);
         this.menuRoot = this.makeNode("Menu", this.canvas);
 
-        this.drawSky();
+        this.drawSky(1);
     }
 
     private loadAssets() {
@@ -171,6 +173,7 @@ export default class GameMgr extends cc.Component {
         this.lifeLabel = this.makeLabel("LIFE 3", -405, 235, 24, this.uiRoot);
         this.scoreLabel = this.makeLabel("SCORE 000000", 0, 235, 24, this.uiRoot);
         this.timeLabel = this.makeLabel("TIME 300", 365, 235, 24, this.uiRoot);
+        this.worldLabel = this.makeLabel("WORLD 1-1", 0, 205, 22, this.uiRoot);
         this.messageLabel = this.makeLabel("", 0, 168, 38, this.uiRoot);
         this.updateHud();
     }
@@ -247,15 +250,17 @@ export default class GameMgr extends cc.Component {
         this.cameraX = 0;
         this.playerBig = false;
         this.invulnerable = 0;
+        this.respawnInputLock = 0;
 
+        this.drawSky(selectedLevel);
         this.addGroundSegments(selectedLevel);
         this.addSolid(440, -104, this.tile * 4, this.tile, "brick");
         this.addQuestion(584, -104);
-        this.addSolid(764, -44, this.tile * 5, this.tile, "brick");
+        this.addSolid(764, 48, this.tile * 5, this.tile, "brick");
         this.addQuestion(908, -44);
         this.addSolid(1260, -94, this.tile * 4, this.tile, "brick");
         this.addQuestion(1368, 14);
-        this.addSolid(1760, -44, this.tile * 5, this.tile, "brick");
+        this.addSolid(1760, 48, this.tile * 5, this.tile, "brick");
         this.addQuestion(2050, -66);
         this.addSolid(2360, -6, this.tile * 4, this.tile, "brick");
         this.addSolid(2520, -114, this.tile * 3, this.tile, "brick");
@@ -267,16 +272,17 @@ export default class GameMgr extends cc.Component {
 
         this.createFlag();
         this.createPlayer();
-        this.addEnemy(680, -190);
-        this.addEnemy(1180, -190);
-        this.addEnemy(1630, -190);
-        this.addEnemy(2240, -190);
-        if (selectedLevel === 2) {
-            this.addEnemy(2740, -190);
-            this.addEnemy(3140, -190);
-        }
+        this.addEnemiesForLevel(selectedLevel);
         this.updateCamera();
         this.updateHud();
+    }
+
+    private addEnemiesForLevel(selectedLevel: number) {
+        const enemyY = -144;
+        const positions = selectedLevel === 1 ? [680, 1180, 1630, 2240] : [650, 1180, 1860, 2240, 2920, 3140];
+        for (let i = 0; i < positions.length; i++) {
+            this.addEnemy(positions[i], enemyY);
+        }
     }
 
     private addGroundSegments(selectedLevel: number) {
@@ -327,8 +333,10 @@ export default class GameMgr extends cc.Component {
     }
 
     private updatePlayer(dt: number) {
-        const left = this.keys[cc.macro.KEY.left] || this.keys[cc.macro.KEY.a];
-        const right = this.keys[cc.macro.KEY.right] || this.keys[cc.macro.KEY.d];
+        this.respawnInputLock = Math.max(0, this.respawnInputLock - dt);
+        const canMove = this.respawnInputLock <= 0;
+        const left = canMove && !!(this.keys[cc.macro.KEY.left] || this.keys[cc.macro.KEY.a]);
+        const right = canMove && !!(this.keys[cc.macro.KEY.right] || this.keys[cc.macro.KEY.d]);
         if (left === right) {
             this.player.vx *= 0.82;
         } else {
@@ -340,7 +348,7 @@ export default class GameMgr extends cc.Component {
         this.moveBody(this.player, 0, this.player.vy * dt, (solid, vertical) => this.onPlayerBlockHit(solid, vertical));
         this.invulnerable = Math.max(0, this.invulnerable - dt);
         this.syncBody(this.player);
-        if (this.player.y < -420) this.hurtPlayer();
+        if (this.player.y < -420) this.fallOutOfBounds();
     }
 
     private jump() {
@@ -485,17 +493,35 @@ export default class GameMgr extends cc.Component {
             this.playEffect(this.hurtSound);
             return;
         }
+        this.loseLifeAndRespawn();
+    }
+
+    private fallOutOfBounds() {
+        if (this.mode !== "playing") return;
+        this.playerBig = false;
+        this.loseLifeAndRespawn();
+    }
+
+    private loseLifeAndRespawn() {
         this.lives -= 1;
         this.playEffect(this.dieSound);
         if (this.lives <= 0) {
             this.gameOver();
             return;
         }
+        this.respawnPlayer();
+    }
+
+    private respawnPlayer() {
         this.player.x = 72;
         this.player.y = -170;
         this.player.vx = 0;
         this.player.vy = 0;
+        this.player.w = 34;
+        this.player.h = 42;
+        this.player.grounded = false;
         this.invulnerable = 1.8;
+        this.respawnInputLock = 0.35;
         this.syncBody(this.player);
     }
 
@@ -590,7 +616,22 @@ export default class GameMgr extends cc.Component {
         mark.node.color = used ? cc.color(90, 62, 30, 255) : cc.color(255, 242, 166, 255);
     }
 
-    private drawSky() {
+    private drawSky(selectedLevel: number) {
+        this.backgroundRoot.removeAllChildren();
+        if (selectedLevel === 2) {
+            this.makeRect("NightSky", 0, 0, 960, 540, cc.color(14, 22, 48, 255), this.backgroundRoot);
+            this.makeCircle("Moon", 315, 168, 34, cc.color(246, 238, 190, 255), this.backgroundRoot);
+            this.makeCircle("MoonShade", 330, 178, 28, cc.color(14, 22, 48, 255), this.backgroundRoot);
+            const stars = [[-410, 188], [-330, 132], [-215, 206], [-96, 154], [42, 198], [164, 142], [260, 214], [398, 118]];
+            for (let i = 0; i < stars.length; i++) {
+                this.makeRect("Star", stars[i][0], stars[i][1], 6, 6, cc.color(255, 244, 188, 230), this.backgroundRoot);
+            }
+            this.makeRect("HillA", -250, -190, 280, 110, cc.color(35, 96, 78, 255), this.backgroundRoot);
+            this.makeRect("HillB", 130, -180, 360, 130, cc.color(27, 83, 72, 255), this.backgroundRoot);
+            this.makeRect("CloudA", -300, 160, 120, 42, cc.color(166, 178, 204, 135), this.backgroundRoot);
+            this.makeRect("CloudB", 185, 185, 150, 48, cc.color(181, 192, 216, 145), this.backgroundRoot);
+            return;
+        }
         this.makeRect("Sky", 0, 0, 960, 540, cc.color(105, 184, 238, 255), this.backgroundRoot);
         this.makeRect("HillA", -250, -190, 280, 110, cc.color(79, 170, 86, 255), this.backgroundRoot);
         this.makeRect("HillB", 130, -180, 360, 130, cc.color(69, 154, 78, 255), this.backgroundRoot);
@@ -612,6 +653,18 @@ export default class GameMgr extends cc.Component {
         const g = node.addComponent(cc.Graphics);
         g.fillColor = color;
         g.rect(-w / 2, -h / 2, w, h);
+        g.fill();
+        return node;
+    }
+
+    private makeCircle(name: string, x: number, y: number, radius: number, color: cc.Color, parent: cc.Node): cc.Node {
+        const node = this.makeNode(name, parent);
+        node.setPosition(x, y);
+        node.width = radius * 2;
+        node.height = radius * 2;
+        const g = node.addComponent(cc.Graphics);
+        g.fillColor = color;
+        g.circle(0, 0, radius);
         g.fill();
         return node;
     }
@@ -647,6 +700,7 @@ export default class GameMgr extends cc.Component {
         this.lifeLabel.string = "LIFE " + this.lives;
         this.scoreLabel.string = "SCORE " + this.padScore(this.score);
         this.timeLabel.string = "TIME " + Math.max(0, Math.ceil(this.timeLeft));
+        this.worldLabel.string = "WORLD 1-" + this.level;
     }
 
     private playEffect(clip: cc.AudioClip) {

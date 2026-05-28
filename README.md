@@ -9,6 +9,9 @@
 3. 點擊 Cocos Creator 上方的 Preview 測試遊戲。
 4. 若要部署到 Firebase Hosting，請使用 Cocos Creator 的 `Project > Build`，選擇 Web 平台後，將產生的 build 資料夾部署到 Firebase Hosting。
 
+### [DEMO 連結](https://hw2-web-mario-1d367.web.app/)
+### [GitHub 連結](https://github.com/weifish0/Assignment02-Web-Mario)
+
 ## 操作方式
 
 - `A / D` 或 `Left / Right`：左右移動。

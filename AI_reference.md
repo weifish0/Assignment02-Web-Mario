@@ -2,7 +2,7 @@
 
 ## AI Tool(s) Used
 
-- **Primary Model**: ChatGPT (GPT-4o) / Gemini 1.5 Pro (via web interfaces).
+- **Primary Model**: ChatGPT (GPT-5.5) / Gemini 5 flash (via opencode agent).
 - **Usage Period**: May 24, 2026 – May 28, 2026.
 - **Workflow**: Used for boilerplate structuring, mathematical modeling of custom platformer physics, and boilerplate integration of Firebase Hosting/Firestore APIs. All AI outputs were heavily refined, refactored, and integrated manually inside Cocos Creator 2.4.8.
 

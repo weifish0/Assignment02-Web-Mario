@@ -1,1 +1,0 @@
-window._CCSettings={platform:"web-desktop",groupList:["default"],collisionMatrix:[[true]],hasResourcesBundle:true,hasStartSceneBundle:false,remoteBundles:[],subpackages:[],launchScene:"db://assets/Scenes/main.fire",orientation:"",jsList:[],bundleVers:{internal:"d0832",resources:"96ac7",main:"55ff7"}};

@@ -1,0 +1,25 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /leaderboard/{userId} {
+      allow read: if true;
+      allow create, update: if (
+        request.auth != null
+        && request.auth.uid == userId
+        && request.resource.data.uid == request.auth.uid
+      ) || (
+        request.auth == null
+        && userId.matches('anon-.*')
+        && request.resource.data.uid == userId
+        && request.resource.data.name == 'anon'
+        && request.resource.data.anonymous == true
+      )
+        && request.resource.data.name is string
+        && request.resource.data.score is int
+        && request.resource.data.score >= 0
+        && request.resource.data.level is int;
+      allow delete: if false;
+    }
+  }
+}

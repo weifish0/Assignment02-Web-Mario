@@ -1,0 +1,20 @@
+{
+  "hosting": {
+    "public": "web-desktop",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "public/**",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules"
+  }
+}
